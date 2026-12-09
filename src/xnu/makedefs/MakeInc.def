@@ -856,7 +856,7 @@ LD	= $(KC++) -nostdlib
 # ctf_insert creates the CTF section.  It needs reserved padding in the
 # headers for the load command segment and the CTF section structures.
 #
-LDFLAGS_KERNEL_GEN = \
+LDFLAGS_KERNEL_GEN = -Wl,-m \
 	-nostdlib \
 	-fapple-kext \
 	-Wl,-e,__start \
