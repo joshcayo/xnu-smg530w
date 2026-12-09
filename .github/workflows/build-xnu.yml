@@ -31,7 +31,6 @@ jobs:
             MACHINE_CONFIGS=VMAPPLE \
             RC_DARWIN_KERNEL_VERSION=24.0.0 \
             BUILD_LTO=0 \
-            LDFLAGS_KERNEL_GEN="-Wl,-m" \
             build -j$(sysctl -n hw.ncpu)
 
       - name: Verify Zero PAC Instructions
