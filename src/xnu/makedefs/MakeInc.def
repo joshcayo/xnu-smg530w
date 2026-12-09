@@ -92,7 +92,7 @@ MACHINE_FLAGS_ARM64_VMAPPLE = -DARM64_BOARD_CONFIG_VMAPPLE -DARM64_BOARD_CONFIG_
 #
 ifeq ($(PLATFORM),MacOSX)
     DEPLOYMENT_TARGET_FLAGS = -mmacosx-version-min=$(SDKVERSION) -DXNU_TARGET_OS_OSX
-    DEPLOYMENT_LINKER_FLAGS = -Wl,-multiply_defined,suppressacosx_version_min,$(SDKVERSION)
+    DEPLOYMENT_LINKER_FLAGS = -Wl,-multiply_defined,suppressultiply_defined,suppressacosx_version_min,$(SDKVERSION)
 else ifeq ($(PLATFORM),DriverKit)
     DEPLOYMENT_TARGET_FLAGS = -target apple-driverkit$(SDKVERSION) -DXNU_TARGET_OS_OSX
     DEPLOYMENT_LINKER_FLAGS = -Wl,-target,apple-driverkit$(SDKVERSION)
