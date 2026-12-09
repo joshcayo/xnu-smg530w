@@ -11,10 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check Xcode and SDK
+      - name: Install AvailabilityVersions & Check Toolchain
         run: |
-          xcodebuild -version
-          xcrun --show-sdk-path
+          SDK_PATH=$(xcrun --show-sdk-path)
+          echo "SDK_PATH=$SDK_PATH"
+          sudo mkdir -p "$SDK_PATH/usr/local/libexec"
+          sudo cp toolchain/AvailabilityVersions/* "$SDK_PATH/usr/local/libexec/"
+          sudo chmod +x "$SDK_PATH/usr/local/libexec/availability.pl"
+          ls -la toolchain/libplatform/ || true
 
       - name: Build XNU (DEVELOPMENT_ARM64_VMAPPLE)
         run: |
