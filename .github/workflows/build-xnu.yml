@@ -36,7 +36,7 @@ jobs:
       - name: Verify Zero PAC Instructions
         run: |
           chmod +x scripts/check-no-pac.sh
-          ./scripts/check-no-pac.sh src/xnu/BUILD/obj/DEVELOPMENT_ARM64_VMAPPLE/kernel.development.vmapple
+          DEVELOPER_DIR=$(xcode-select -p) ./scripts/check-no-pac.sh src/xnu/BUILD/obj/DEVELOPMENT_ARM64_VMAPPLE/kernel.development.vmapple
 
       - name: Flatten Mach-O Kernel
         run: |
