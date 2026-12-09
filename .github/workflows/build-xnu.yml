@@ -1,4 +1,4 @@
-name: Build XNU for SM-G530W
+name: Build XNU for LG-G6
 
 on:
   workflow_dispatch:
@@ -11,14 +11,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install AvailabilityVersions & Check Toolchain
+      - name: Install Apple AvailabilityVersions & libplatform headers into SDK
         run: |
           SDK_PATH=$(xcrun --show-sdk-path)
-          echo "SDK_PATH=$SDK_PATH"
+          git clone --depth 1 https://github.com/apple-oss-distributions/AvailabilityVersions /tmp/AvailabilityVersions
           sudo mkdir -p "$SDK_PATH/usr/local/libexec"
-          sudo cp toolchain/AvailabilityVersions/* "$SDK_PATH/usr/local/libexec/"
+          sudo cp /tmp/AvailabilityVersions/availability.pl "$SDK_PATH/usr/local/libexec/"
           sudo chmod +x "$SDK_PATH/usr/local/libexec/availability.pl"
-          ls -la toolchain/libplatform/ || true
+
+          git clone --depth 1 https://github.com/apple-oss-distributions/libplatform /tmp/libplatform
+          sudo mkdir -p "$SDK_PATH/usr/local/include"
+          sudo cp -R /tmp/libplatform/include/* "$SDK_PATH/usr/local/include/"
 
       - name: Build XNU (DEVELOPMENT_ARM64_VMAPPLE)
         run: |
@@ -28,6 +31,7 @@ jobs:
             MACHINE_CONFIGS=VMAPPLE \
             RC_DARWIN_KERNEL_VERSION=24.0.0 \
             BUILD_LTO=0 \
+            LDFLAGS_KERNEL_GEN="-Wl,-m" \
             build -j$(sysctl -n hw.ncpu)
 
       - name: Verify Zero PAC Instructions
