@@ -21,9 +21,9 @@
 #include <string.h>
 
 #define XZS_FB_PA               0x83401000u
-#define XZS_FB_WIDTH            1080u
-#define XZS_FB_HEIGHT           1920u
-#define XZS_FB_STRIDE           4352u  /* 0x1100 bytes */
+#define XZS_FB_WIDTH            1440u
+#define XZS_FB_HEIGHT           2880u
+#define XZS_FB_STRIDE           5760u  /* 1440 * 4 bytes */
 #define XZS_FB_WORDS_PER_ROW    (XZS_FB_STRIDE / 4u) /* 1088 uint32 words */
 #define XZS_FB_BPP              4u
 #define XZS_FB_SIZE             (XZS_FB_STRIDE * XZS_FB_HEIGHT) /* 8,355,840 bytes */

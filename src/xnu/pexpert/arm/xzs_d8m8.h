@@ -3595,6 +3595,9 @@ static volatile uint32_t g_m8_kick_lock = 0;
 void
 xzs_d8m8_kick_frame_ex(bool wait_for_idle)
 {
+	(void)wait_for_idle;
+	__asm__ volatile("dsb sy" ::: "memory");
+	return;
 	if (g_m8_suppress_kick || !g_m8_stream_configured || !g_m8_fb_initialized) {
 		return;
 	}

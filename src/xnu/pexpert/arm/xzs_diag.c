@@ -1153,19 +1153,11 @@ xzs_display_bringup_auto(void)
 		xzs_d8m2_branch_on("CLK-AXI-001", XZS_MMCC_MDSS_AXI);
 		xzs_d8m2_branch_on("CLK-MDP-001", XZS_MMCC_MDSS_MDP);
 
-		xzs_d8m3_run(2);
-		xzs_d8m4_run(2);
-		xzs_d8p1_run(1);
-		xzs_d8m8_panel_prepare();
-		xzs_d8m8_fb_init();
-		xzs_d8m8_c1_rate();
-		xzs_d8m8_rgb0_config();
-		xzs_d8m8_lm0_config();
-		xzs_d8m8_stream_config();
-		xzs_d8m8_ctl_config();
-		xzs_d8m8_flush_config();
-		xzs_d8m8_prekick_status();
-		xzs_d8m8_kickoff();
+		/* LG G6 (lucye): keep lk2nd/aboot video-mode DSC scanout at 0x83401000 intact */
+		g_m8_fb_pa = 0x83401000ULL;
+		g_m8_fb_size = 1440u * 2880u * 4u;
+		g_m8_fb_va = (uintptr_t)ml_io_map_unmappable(g_m8_fb_pa, g_m8_fb_size, 0x6u);
+		xzs_fbcon_attach(g_m8_fb_va);
 
 		xzs_diag_emit("\n[XZS-DISP] AUTO EARLY DISPLAY BRINGUP COMPLETE - LCD ACTIVE!\n");
 		__atomic_store_n(&s_early_disp_in_progress, 0u, __ATOMIC_RELEASE);
