@@ -2292,6 +2292,7 @@ mach_vm_range_create(
 
 extern typeof(mach_vm_allocate_external) mach_vm_allocate;
 
+__attribute__((weak))
 kern_return_t
 mach_vm_allocate(
 	vm_map_t                map,
@@ -2304,6 +2305,7 @@ mach_vm_allocate(
 
 extern typeof(mach_vm_map_external) mach_vm_map;
 
+__attribute__((weak))
 kern_return_t
 mach_vm_map(
 	vm_map_t                target_map,
