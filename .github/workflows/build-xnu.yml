@@ -1,0 +1,47 @@
+name: Build XNU for SM-G530W
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-xnu:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Xcode and SDK
+        run: |
+          xcodebuild -version
+          xcrun --show-sdk-path
+
+      - name: Build XNU (DEVELOPMENT_ARM64_VMAPPLE)
+        run: |
+          make -C src/xnu \
+            KERNEL_CONFIGS=DEVELOPMENT \
+            ARCH_CONFIGS=ARM64 \
+            MACHINE_CONFIGS=VMAPPLE \
+            RC_DARWIN_KERNEL_VERSION=24.0.0 \
+            build -j$(sysctl -n hw.ncpu)
+
+      - name: Verify Zero PAC Instructions
+        run: |
+          chmod +x scripts/check-no-pac.sh
+          ./scripts/check-no-pac.sh src/xnu/BUILD/obj/DEVELOPMENT_ARM64_VMAPPLE/kernel.development.vmapple
+
+      - name: Flatten Mach-O Kernel
+        run: |
+          mkdir -p artifacts/builds
+          python3 scripts/flatten_macho.py \
+            src/xnu/BUILD/obj/DEVELOPMENT_ARM64_VMAPPLE/kernel.development.vmapple \
+            artifacts/builds/kernel.flat
+          ls -lh src/xnu/BUILD/obj/DEVELOPMENT_ARM64_VMAPPLE/kernel.development.vmapple artifacts/builds/kernel.flat
+
+      - name: Upload Built Kernel Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: g530w-xnu-kernel
+          path: |
+            src/xnu/BUILD/obj/DEVELOPMENT_ARM64_VMAPPLE/kernel.development.vmapple
+            artifacts/builds/kernel.flat

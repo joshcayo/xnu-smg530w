@@ -993,13 +993,7 @@ update_or_defer_tte(tt_entry_t *ttep, tt_entry_t entry, pmap_paddr_t pa, vm_map_
 static inline bool
 xzs_pa_is_reserved(pmap_paddr_t pa)
 {
-	if (pa >= 0x85800000ULL && pa < 0x92000000ULL) {
-		return true;
-	}
-	if (pa >= 0x98000000ULL && pa < 0x9a000000ULL) {
-		return true;
-	}
-	if (pa >= 0xa0000000ULL && pa < 0xb4000000ULL) {
+	if (pa >= 0x85500000ULL && pa < 0x8f400000ULL) {
 		return true;
 	}
 	return false;
@@ -1009,13 +1003,7 @@ static inline bool
 xzs_pa_block_overlaps_reserved(pmap_paddr_t pa, pmap_paddr_t size)
 {
 	pmap_paddr_t end = pa + size;
-	if (pa < 0x92000000ULL && end > 0x85800000ULL) {
-		return true;
-	}
-	if (pa < 0x9a000000ULL && end > 0x98000000ULL) {
-		return true;
-	}
-	if (pa < 0xb4000000ULL && end > 0xa0000000ULL) {
+	if (pa < 0x8f400000ULL && end > 0x85500000ULL) {
 		return true;
 	}
 	return false;

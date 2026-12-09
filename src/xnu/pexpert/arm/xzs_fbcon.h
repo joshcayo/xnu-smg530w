@@ -20,7 +20,7 @@
 #include <stdbool.h>
 #include <string.h>
 
-#define XZS_FB_PA               0x98000000u
+#define XZS_FB_PA               0x8e000000u
 #define XZS_FB_WIDTH            1080u
 #define XZS_FB_HEIGHT           1920u
 #define XZS_FB_STRIDE           4352u  /* 0x1100 bytes */

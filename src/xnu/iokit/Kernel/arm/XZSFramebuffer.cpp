@@ -259,7 +259,7 @@ AppleCLCD::start(IOService *provider)
 	fRowBytes = (uint32_t)video.v_rowBytes;
 	if (fPhys == 0 || fWidth == 0 || fHeight == 0 || fRowBytes < fWidth * 4) {
 		/* Fallback to unified physical framebuffer memory at 0x98000000 (stride 4352 = 0x1100) */
-		fPhys = 0x98000000ULL;
+		fPhys = 0x8e000000ULL;
 		fWidth = 1080;
 		fHeight = 1920;
 		fRowBytes = 4352;

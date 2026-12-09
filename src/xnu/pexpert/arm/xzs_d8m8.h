@@ -555,7 +555,7 @@ xzs_d8m8_dryrun(void)
  * =========================================================================
  */
 
-#define XZS_FB_PA            0x98000000u
+#define XZS_FB_PA            0x8e000000u
 #define XZS_FB_WIDTH         1080u
 #define XZS_FB_HEIGHT        1920u
 #define XZS_FB_STRIDE        4352u  /* 0x1100, ALIGN(1080 * 4, 128) */
